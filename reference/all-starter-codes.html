@@ -861,10 +861,15 @@
   <script>
     function copyCode(btn) {
       const code = btn.closest('.file-block').querySelector('pre code').textContent;
-      navigator.clipboard.writeText(code).then(() => {
+      const done = () => {
         btn.textContent = 'Copied!';
         setTimeout(() => btn.textContent = 'Copy', 1200);
-      });
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(() => done());
+      } else {
+        done();
+      }
     }
     function downloadOne(filename, btn) {
       const code = btn.closest('.file-block').querySelector('pre code').textContent;
