@@ -5,6 +5,7 @@ const homeView = document.getElementById("homeView");
 const dayView = document.getElementById("dayView");
 const daysGrid = document.getElementById("daysGrid");
 const dayHeader = document.getElementById("dayHeader");
+const dayPills = document.getElementById("dayPills");
 const hoursList = document.getElementById("hoursList");
 const resetProgressBtn = document.getElementById("resetProgressBtn");
 
@@ -127,6 +128,11 @@ function renderDay(dayNum) {
 
   prevDayBtn.disabled = dayNum <= 1;
   nextDayBtn.disabled = dayNum >= BOOTCAMP_DAYS.length;
+
+  dayPills.innerHTML = BOOTCAMP_DAYS.map(
+    (d) =>
+      `<a href="#day-${d.day}" class="day-pill-link ${d.day === dayNum ? "active" : ""}" title="Day ${d.day}">${d.day}</a>`
+  ).join("");
 
   const { total, done } = getDayStats(dayObj);
 
