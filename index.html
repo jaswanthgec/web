@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Design & Development with HTML, CSS, JavaScript & Bootstrap</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#home" class="brand" id="brandLink">
+        <span class="brand-dot"></span>
+        <span>Web Design &amp; Development</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="playground-toggle-btn" id="playgroundToggle" title="Open HTML/CSS/JS Playground">
+          &lt;/&gt; Playground
+        </button>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace-layout" id="workspaceLayout">
+    <div class="content-pane">
+      <main class="container main-content">
+        <!-- Home / Day Grid View -->
+        <section id="homeView" class="view">
+          <div class="hero">
+            <p class="eyebrow">BCA 1st Year • Activity-Based Bootcamp</p>
+            <h1>Web Design &amp; Development with HTML, CSS, JavaScript &amp; Bootstrap</h1>
+            <p class="hero-sub">
+              Open any day to view the 5-hour plan, hands-on tasks, and minimal HTML files.
+              Use one repository for <code>day1/</code> to <code>day6/</code>, and a separate repository from <code>day7</code> onwards.
+            </p>
+          </div>
+
+          <div class="days-grid" id="daysGrid"></div>
+        </section>
+
+        <!-- Day Detail View (Hour-wise) -->
+        <section id="dayView" class="view hidden">
+          <div class="day-nav-bar">
+            <a href="#home" class="back-link">← All Days</a>
+            <div class="day-steppers">
+              <button class="btn-outline" id="prevDayBtn">← Prev</button>
+              <button class="btn-outline" id="nextDayBtn">Next →</button>
+            </div>
+          </div>
+
+          <div class="day-header" id="dayHeader"></div>
+          <div class="hours-list" id="hoursList"></div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <span>Web Design &amp; Development • BCA 1st Year</span>
+          <button class="text-btn" id="resetProgressBtn">Reset checklist</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- 50% Right-Side Interactive HTML Playground -->
+    <aside class="playground-pane hidden" id="playgroundPane" aria-label="Interactive HTML Playground">
+      <div class="pg-header">
+        <span class="pg-title">HTML / CSS / JS Playground</span>
+        <div class="pg-actions">
+          <button class="pg-btn pg-run" id="pgRunBtn" title="Run code (Ctrl+Enter)">▶ Run</button>
+          <button class="pg-btn" id="pgResetBtn" title="Reset editor">Reset</button>
+          <button class="pg-btn" id="pgCloseBtn" aria-label="Close playground">✕</button>
+        </div>
+      </div>
+      <div class="pg-body">
+        <textarea id="pgEditor" class="pg-editor" spellcheck="false" aria-label="HTML code editor"></textarea>
+        <div class="pg-preview-bar">Live Output</div>
+        <iframe id="pgPreview" class="pg-preview" title="Live HTML output" sandbox="allow-scripts allow-modals allow-forms allow-same-origin"></iframe>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
