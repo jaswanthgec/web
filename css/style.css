@@ -814,6 +814,14 @@ details.starter-code summary:hover {
   white-space: pre;
 }
 
+.code-wrap pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
 .code-actions {
   position: absolute;
   top: 10px;
