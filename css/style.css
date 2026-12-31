@@ -177,25 +177,42 @@ code {
   flex: 0 0 50%;
 }
 
+.workspace-layout.split-open .main-content {
+  padding: 32px 24px 64px;
+}
+
+.workspace-layout.split-open .days-grid,
+.workspace-layout.split-open .hour-grid {
+  grid-template-columns: 1fr;
+}
+
+.workspace-layout.split-open .day-header,
+.workspace-layout.split-open .hour-card {
+  padding: 20px;
+}
+
 .playground-pane {
   position: fixed;
   top: 62px;
   right: 0;
   width: 50vw;
   height: calc(100vh - 62px);
-  background: var(--surface);
-  border-left: 1px solid var(--border);
+  background: var(--bg);
+  border-left: 1px solid var(--border-soft);
+  padding: 18px 22px 22px;
   display: flex;
   flex-direction: column;
+  gap: 12px;
   z-index: 19;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .workspace-layout.split-open .content-pane {
     display: none;
   }
   .playground-pane {
     width: 100vw;
+    border-left: none;
   }
 }
 
@@ -203,14 +220,13 @@ code {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 18px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  padding: 0 2px;
 }
 
 .pg-title {
-  font-size: 0.84rem;
+  font-size: 0.86rem;
   font-weight: 600;
+  color: var(--text);
 }
 
 .pg-actions {
@@ -220,12 +236,13 @@ code {
 
 .pg-btn {
   padding: 5px 12px;
-  border-radius: 8px;
+  border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
   font-size: 0.78rem;
   cursor: pointer;
+  transition: background 0.15s ease;
 }
 
 .pg-btn:hover {
@@ -248,41 +265,46 @@ code {
   flex: 1;
   display: flex;
   flex-direction: column;
+  gap: 12px;
   min-height: 0;
 }
 
 .pg-editor {
   flex: 1;
-  min-height: 180px;
+  min-height: 160px;
   width: 100%;
-  border: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   outline: none;
   resize: none;
   padding: 16px 18px;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.83rem;
   line-height: 1.6;
-  background: #0d1117;
+  background: #14171f;
   color: #e6edf3;
 }
 
+.pg-editor:focus {
+  border-color: var(--accent);
+}
+
 .pg-preview-bar {
-  padding: 7px 18px;
   font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-muted);
-  background: var(--surface-alt);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  padding: 0 2px;
+  margin-bottom: -6px;
 }
 
 .pg-preview {
   flex: 1;
-  min-height: 180px;
+  min-height: 160px;
   width: 100%;
-  border: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
   background: #ffffff;
 }
 
