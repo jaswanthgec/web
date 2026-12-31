@@ -115,6 +115,21 @@ function renderIdeasBlock() {
   `;
 }
 
+function renderBundleBlock() {
+  return `
+    <div class="bundle-card">
+      <div>
+        <strong>Complete Starter Codes Pack (Day 1 – Day 6)</strong>
+        <p>All 30 HTML, CSS, JavaScript &amp; Bootstrap starter files in one reference pack.</p>
+      </div>
+      <div class="bundle-actions">
+        <a href="reference/all-starter-codes.html" download="all-starter-codes.html" class="bundle-btn primary">⬇ Download All Codes</a>
+        <a href="reference/all-starter-codes.html" target="_blank" class="bundle-btn">View Online ↗</a>
+      </div>
+    </div>
+  `;
+}
+
 function renderDay(dayNum) {
   const dayObj = BOOTCAMP_DAYS.find((d) => d.day === dayNum);
   if (!dayObj) {
@@ -186,6 +201,7 @@ function renderDay(dayNum) {
           </div>
 
           ${hr.showIdeas ? renderIdeasBlock() : ""}
+          ${hr.showDownloadBundle ? renderBundleBlock() : ""}
 
           <details class="starter-code">
             <summary>

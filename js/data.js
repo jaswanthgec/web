@@ -922,6 +922,7 @@ const BOOTCAMP_DAYS = [
         hour: 5,
         title: "Bootstrap Modals, Carousel & Accordion",
         file: "day6/modal.html",
+        showDownloadBundle: true,
         learn: [
           "Interactive BS5 components (bootstrap.bundle.min.js): Carousel, Modal, Accordion, Dropdown, Collapse",
           "Customizing Bootstrap with your own CSS",
